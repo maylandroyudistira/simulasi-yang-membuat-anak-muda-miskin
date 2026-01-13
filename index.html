@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Perputaran</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #2c3e50; color: white; padding: 20px; }
+        .container { background: #34495e; padding: 30px; border-radius: 20px; max-width: 300px; margin: auto; }
+        
+        /* Kotak Tampilan Utama */
+        #display { 
+            font-size: 50px; 
+            background: #ecf0f1; 
+            color: #2c3e50; 
+            height: 100px; 
+            line-height: 100px; 
+            border-radius: 10px; 
+            margin-bottom: 20px;
+            transition: transform 0.1s;
+        }
+
+        button { 
+            padding: 15px 30px; 
+            font-size: 18px; 
+            background: #e74c3c; 
+            color: white; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+        
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Acak Item</h2>
+    <div id="display">?</div>
+    <button onclick="mulaiPutar()" id="btnMain">PUTAR</button>
+</div>
+
+<script>
+    const items = ["🍎", "⭐", "🔔", "💎", "🍀", "🍇"];
+    let sedangBerputar = false;
+
+    function mulaiPutar() {
+        if (sedangBerputar) return;
+        sedangBerputar = true;
+        
+        let counter = 0;
+        const totalPutaran = 20; // Berapa kali gambar berganti cepat
+        const display = document.getElementById('display');
+        const btn = document.getElementById('btnMain');
+        
+        btn.innerText = "Mencari...";
+
+        const interval = setInterval(() => {
+            // Pilih item acak untuk efek perputaran
+            const acak = items[Math.floor(Math.random() * items.length)];
+            display.innerText = acak;
+            
+            // Efek goyang sedikit
+            display.style.transform = `scale(${1 + Math.random() * 0.1})`;
+
+            counter++;
+            if (counter > totalPutaran) {
+                clearInterval(interval);
+                sedangBerputar = false;
+                btn.innerText = "PUTAR LAGI";
+                display.style.transform = "scale(1.2)"; // Efek saat berhenti
+            }
+        }, 100);
+    }
+</script>
+
+</body>
+</html>
